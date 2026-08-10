@@ -1,0 +1,22 @@
+[
+    {
+        "name": "RVE Cluj",
+        "url": "https://cj.rve.ro/rvecj.mp3"
+    },
+    {
+        "name": "Cross One Radio",
+        "url": "https://lb01.bpstream.com:8630/"
+    },
+    {
+        "name": "Digi FM",
+        "url": "http://edge76.rdsnet.ro:84/digifm/digifm.mp3"
+    },
+    {
+        "name": "Radio Romania Actualitati",
+        "url": "http://89.238.227.6:8002/"
+    },
+    {
+        "name": "K-LOVE Radio",
+        "url": "https://maestro.emfcdn.com/stream_for/k-love/airable/aac"
+    }
+]

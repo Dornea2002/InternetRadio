@@ -20,18 +20,20 @@
 #define I2S_LRC 27
 
 // =====================================================
-// Radio
+// Audio
 // =====================================================
 
 #define DEFAULT_VOLUME 8
-
-#define RADIO_NAME "Radio Vocea Evangheliei"
-
-#define RADIO_URL \
-    "https://cj.rve.ro/rvecj.mp3"
+#define MAX_VOLUME 21
 
 // =====================================================
 // WiFi
 // =====================================================
 
 #define WIFI_AP_NAME "InternetRadio-WiFi-Setup"
+
+// =====================================================
+// Storage
+// =====================================================
+
+#define STATIONS_FILE "/stations.json"

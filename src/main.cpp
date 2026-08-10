@@ -1,14 +1,18 @@
 #include <Arduino.h>
 
 #include "Config.h"
+
 #include "Display.h"
 #include "WiFiController.h"
 #include "Radio.h"
 #include "Controls.h"
 
+#include "Storage.h"
+
 void setup()
 {
     Serial.begin(115200);
+
     delay(1000);
 
     Serial.println();
@@ -17,30 +21,68 @@ void setup()
     Serial.println("==============================");
 
     // OLED
+    Serial.println("[MAIN] Initializing Display...");
     initializeDisplay();
 
     showStarting();
 
     delay(1500);
 
-    // PSRAM
-    Serial.printf(
-        "PSRAM size: %u bytes\n",
-        ESP.getPsramSize()
-    );
+    Serial.println("[MAIN] Initializing Storage...");
+    initializeStorage();
 
-    // WiFi
+    Serial.println("[MAIN] Initializing WiFi...");
     initializeWiFi();
 
-    // Audio
+    Serial.println("[MAIN] WiFi initialization finished.");
+
+    Serial.println("[MAIN] Initializing Radio...");
     initializeRadio();
 
-    // Controls
+    Serial.println("[MAIN] Radio initialization finished.");
+
+    Serial.println("[MAIN] Initializing Controls...");
     initializeControls();
 
-    // Radio
-    connectToRadio();
+    Serial.println("[MAIN] Controls initialization finished.");
+
+    Serial.println("[MAIN] SETUP FINISHED.");
 }
+
+// void setup()
+// {
+//     Serial.begin(115200);
+
+//     delay(1000);
+
+//     Serial.println();
+//     Serial.println("==============================");
+//     Serial.println("ESP32 Internet Radio");
+//     Serial.println("==============================");
+
+//     // OLED
+//     initializeDisplay();
+
+//     showStarting();
+
+//     delay(1500);
+
+//     // Storage
+//     initializeStorage();
+
+//     // WiFi
+//     initializeWiFi();
+
+//     // Audio
+//     initializeRadio();
+
+//     // Controls
+//     initializeControls();
+
+//     // TODO:
+//     // RadioStationManager
+//     // WebServer
+// }
 
 void loop()
 {
