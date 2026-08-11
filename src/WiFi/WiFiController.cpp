@@ -59,7 +59,7 @@ bool isWiFiConnected()
     return WiFi.status() == WL_CONNECTED;
 }
 
-const char* getWiFiSSID()
+String getWiFiSSID()
 {
-    return WiFi.SSID().c_str();
+    return WiFi.SSID();
 }

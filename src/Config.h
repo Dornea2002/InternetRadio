@@ -22,9 +22,12 @@
 // =====================================================
 // Audio
 // =====================================================
+#define VOLUME_POT_PIN 34
+
+#define MIN_VOLUME 0
+#define MAX_VOLUME 21
 
 #define DEFAULT_VOLUME 8
-#define MAX_VOLUME 21
 
 // =====================================================
 // WiFi

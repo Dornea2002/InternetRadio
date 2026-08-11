@@ -1,8 +1,9 @@
 #include "Radio.h"
 
+#include <Arduino.h>
+
 #include "Config.h"
 #include "Display.h"
-
 #include "Audio_nopsram.h"
 
 static Audio audio;
@@ -33,35 +34,24 @@ void initializeRadio()
 
     Serial.println("[RADIO] DONE");
 
-    connectToRadio("https://cj.rve.ro/rvecj.mp3");
+    connectToRadio(
+        "https://cj.rve.ro/rvecj.mp3"
+    );
+
+    showPlaying();
 }
-
-// void initializeRadio()
-// {
-//     Serial.println("Configuring I2S...");
-
-//     showInitializingAudio();
-
-//     audio.setPinout(
-//         I2S_BCLK,
-//         I2S_LRC,
-//         I2S_DOUT
-//     );
-
-//     audio.setVolume(currentVolume);
-// }
 
 void connectToRadio(const char* url)
 {
     Serial.println();
-    Serial.println("Connecting to radio...");
+    Serial.println("[RADIO] Connecting to radio...");
     Serial.println(url);
 
     showConnectingRadio();
 
     audio.connecttohost(url);
 
-    Serial.println("Radio stream requested.");
+    Serial.println("[RADIO] Radio stream requested.");
 }
 
 void stopRadio()
@@ -76,13 +66,19 @@ void updateRadio()
 
 void setVolume(int volume)
 {
-    volume = constrain(volume, 0, MAX_VOLUME);
+    volume = constrain(
+        volume,
+        0,
+        MAX_VOLUME
+    );
 
     currentVolume = volume;
 
-    audio.setVolume(currentVolume);
+    audio.setVolume(
+        currentVolume
+    );
 
-    Serial.print("Volume: ");
+    Serial.print("[RADIO] Volume: ");
     Serial.println(currentVolume);
 }
 
